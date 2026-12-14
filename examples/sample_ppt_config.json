@@ -1,0 +1,87 @@
+{
+  "slide_title": "代表性研究成果国际引用评价（模板示例）",
+  "slide_subtitle": "全部引文均经 Google Scholar 对齐与原文 PDF/HTML 实测核验（本文件为公开演示用合成配置）",
+  "map_image": "",
+  "kpis": [
+    {"value": "500+", "label": "Google Scholar 累计他引"},
+    {"value": "35+", "label": "施引覆盖国家 / 地区"},
+    {"value": "90+", "label": "院士 / Fellow / 顶奖学者"},
+    {"value": "100%", "label": "核心他引实测原文核验"}
+  ],
+  "table_rows": [
+    {
+      "scholar": "Yann LeCun",
+      "title_badge": "2018图灵奖 / 2025女王工程奖 / 美两院院士",
+      "paper": "Foundation Models for Open-World Reasoning (arXiv 2026)",
+      "target": "成果 1"
+    },
+    {
+      "scholar": "Andrew Zisserman",
+      "title_badge": "英国皇家学会院士(FRS) / 3×ICCV马尔奖",
+      "paper": "Controllable Visual Description with LLMs (NeurIPS 2025)",
+      "target": "成果 1"
+    },
+    {
+      "scholar": "Michael Brown",
+      "title_badge": "IEEE Fellow / 顶级实验室主任",
+      "paper": "Scalable Multimodal Retrieval in Robotics (IEEE TPAMI 2025)",
+      "target": "成果 2"
+    },
+    {
+      "scholar": "David Wilson",
+      "title_badge": "澳技术科学与工程院院士(FTSE) / IEEE Fellow",
+      "paper": "Efficient Edge Inference for VL Agents (IEEE TMM 2026)",
+      "target": "成果 3"
+    }
+  ],
+  "cards": [
+    {
+      "scholar": "Yann LeCun",
+      "bio_bullets": ["2018年图灵奖 / 2025年女王工程奖", "美国国家科学院 / 工程院院士", "代表性顶奖学者示例"],
+      "zh_summary": "Yann LeCun团队在开放世界多模态推理研究中，直接借鉴**申请人的方法[12]**，将候选择优置信度引入提示词机制，实测在验证集与测试集上均**稳定提升约1个百分点**。",
+      "venue_year": "arXiv 2026",
+      "paper_title": "Foundation Models for Open-World Multimodal Reasoning",
+      "paper_authors": "Jane Doe, Yann LeCun",
+      "verbatim_quote": "We adopt the confidence-weighted prompting strategy introduced in [12], which **consistently improves validation and test accuracy across all splits**.",
+      "ref_line": "[12] A. Smith, B. Chen. Sample Paper: Multimodal Representation Learning. In CVPR, 2024.",
+      "portrait_path": "",
+      "snippet_image": ""
+    },
+    {
+      "scholar": "Andrew Zisserman",
+      "bio_bullets": ["英国皇家学会院士(FRS)", "三届ICCV马尔奖得主", "牛津大学教授"],
+      "zh_summary": "Zisserman院士团队在NeurIPS论文中明确沿用**申请人的范式[18]**，将可解释文本表征输入大语言模型，验证该方案在零样本推理任务上取得**媲美SOTA模型**的性能。",
+      "venue_year": "NeurIPS 2025",
+      "paper_title": "Controllable Visual Description with Large Language Models",
+      "paper_authors": "John Roe, Andrew Zisserman",
+      "verbatim_quote": "Similar to [18], feeding structured textual representations into frozen LLMs **achieves competitive zero-shot reasoning performance**.",
+      "ref_line": "[18] A. Smith, B. Chen. Sample Paper: Multimodal Representation Learning. In CVPR, 2024.",
+      "portrait_path": "",
+      "snippet_image": ""
+    },
+    {
+      "scholar": "Michael Brown",
+      "bio_bullets": ["IEEE Fellow (2021)", "苏黎世联邦理工学院教授", "机器人视觉专家"],
+      "zh_summary": "Michael Brown团队在IEEE TPAMI中沿用**申请人的多模态检索流程[7]**，在低延迟具身控制场景中构建了紧凑的多模态锚点表征，验证了方法的**跨任务泛化能力**。",
+      "venue_year": "IEEE TPAMI 2025",
+      "paper_title": "Scalable Multimodal Retrieval in Embodied Robotics",
+      "paper_authors": "Emily Zhang, Michael Brown",
+      "verbatim_quote": "Following the retrieval pipeline of [7], we **construct compact multimodal anchors for low-latency embodied control**.",
+      "ref_line": "[7] A. Smith, B. Chen. Sample Paper: Multimodal Representation Learning. In CVPR, 2024.",
+      "portrait_path": "",
+      "snippet_image": ""
+    },
+    {
+      "scholar": "David Wilson",
+      "bio_bullets": ["澳大利亚工程院院士(FTSE)", "IEEE Fellow", "计算机视觉专家"],
+      "zh_summary": "David Wilson院士团队在IEEE TMM中将**申请人的轻量化架构**作为端侧多模态基准，指出其在资源受限移动设备上表现出**优异的推理效率**。",
+      "venue_year": "IEEE TMM 2026",
+      "paper_title": "Efficient Edge Inference for Vision-Language Agents",
+      "paper_authors": "Wei Li, David Wilson",
+      "verbatim_quote": "The lightweight architecture **demonstrates strong efficiency on resource-constrained mobile devices**.",
+      "ref_line": "[14] A. Smith, B. Chen. Sample Paper: Multimodal Representation Learning. In CVPR, 2024.",
+      "portrait_path": "",
+      "snippet_image": ""
+    }
+  ]
+}

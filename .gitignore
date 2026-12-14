@@ -1,0 +1,39 @@
+# Secrets & environment
+.env
+*.env
+!.env.example
+
+# Python caches & temporary PDF buffers
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+_tmp*/
+manual_pdfs/
+*.tmp
+
+# Runtime outputs & API caches (contain paper-specific audit results)
+outputs/
+examples/generated_ppts/
+examples/*.html
+examples/*.png
+
+# Reproducible large roster caches & compiled outputs (~30 MB total)
+# Run `python build_roster.py` to regenerate locally, or publish via GitHub Releases
+data/cache_roster/
+data/fellow_academician_roster.json
+data/fellow_academician_roster.csv
+data/fellow_academician_roster.xlsx
+data/fellow_academician_roster_viewer.html
+
+# Project-specific private batch & PPT scripts (keep ignored in public repos)
+run_four_papers_gs.py
+build_four_papers_deliverables.py
+build_citation_eval_ppt.py
+build_citation_eval_ppt_1page.py
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

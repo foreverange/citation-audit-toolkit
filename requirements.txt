@@ -1,0 +1,11 @@
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+openpyxl>=3.1.0
+tqdm>=4.66.0
+pymupdf>=1.24.0
+python-pptx>=1.0.0
+Pillow>=10.0.0
+matplotlib>=3.8.0
+
+# 可选依赖（按需取消注释安装）
+# selenium>=4.20.0      # 仅在使用 gs_collector.py 的 --gs-mode browser 可见浏览器模式时需要
