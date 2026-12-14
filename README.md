@@ -106,7 +106,6 @@ python ppt_templates.py --config examples/sample_ppt_config.json \
   --template all --out-dir outputs/demo_ppts
 ```
 
-## 合规与隐私声明
+## 使用边界
 
-- 严禁将真实 `.env`、`outputs/` 及个人论文核查数据提交至公开仓库（已内置 `.gitignore` 防护）。
-- 本工具不提供任何绕过 CAPTCHA、Cloudflare Turnstile 或出版商付费墙的代码；受限站点均在结果中如实标明状态，供使用者在合法机构订阅权限下人工复核。
+- 本工具仅调用公开学术接口及使用者具备合法访问权限的全文资源，不提供任何绕过人机验证或出版商付费墙的功能；受限条目在结果表中如实标注状态，供人工复核。

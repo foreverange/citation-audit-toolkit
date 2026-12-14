@@ -12,7 +12,7 @@ _tmp*/
 manual_pdfs/
 *.tmp
 
-# Runtime outputs & API caches (contain paper-specific audit results)
+# Runtime outputs & caches
 outputs/
 examples/generated_ppts/
 examples/*.html
@@ -20,12 +20,6 @@ examples/*.png
 
 # Raw upstream scraper caches (rebuild via `python build_roster.py --refresh`)
 data/cache_roster/
-
-# Local custom batch & PPT scripts
-run_four_papers_gs.py
-build_four_papers_deliverables.py
-build_citation_eval_ppt.py
-build_citation_eval_ppt_1page.py
 
 # OS / editor noise
 .DS_Store

@@ -21,7 +21,7 @@
 | `none` | 仅 OpenAlex 免费开放接口 | 零配置快速初筛（覆盖最新 arXiv 很快，但与 Google Scholar 总数存在统计口径差异） |
 
 ### 1.3 关键工程细节
-- **安全存 Key**：将 `SEARCHAPI_KEY=...` 或 `SERPAPI_KEY=...` 写入本地 `.env`（或用户主目录 `~/.env`），代码读取后永不打印，`.gitignore` 默认拦截 `.env`。
+- **API Key 读取**：将 `SEARCHAPI_KEY=...` 或 `SERPAPI_KEY=...` 写入本地 `.env`（或用户主目录 `~/.env`），代码读取后不会打印输出。
 - **防封与突破 1,000 条上限**：不再像传统爬虫那样逐条点开「引用弹窗 -> BibTeX」（每 100 篇可省去 200 次请求）；单篇引用超过 950 条时自动按年份（`as_ylo` / `as_yhi`）切片分批拉取并按规范化题名去重。
 
 ```bash
