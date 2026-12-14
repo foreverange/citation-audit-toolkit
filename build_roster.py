@@ -1005,7 +1005,6 @@ def export_roster_outputs(roster: List[dict], overrides: dict):
         ("  - 中国工程院院士(含外籍)", stats["cae_academicians"], "cae.cn 全体院士 + Wikidata + 2025外籍增选合并"),
         ("已附带现工作单位", stats["with_affiliation"], "优先人工核实单位，其次 Wikidata P108 现雇主；运行时再按 OpenAlex 最新论文单位二次校验"),
         ("已关联 OpenAlex Author ID", stats["with_openalex_id"], "用于引用匹配时精准消歧同名作者"),
-        ("非 Fellow 防误报黑名单", len(overrides.get("non_fellow_denylist", {})), "经官网证伪的非 IEEE/ACM Fellow 学者（防止历史误报复发）"),
     ]
     for row in summary_rows:
         ws_sum.append(list(row))
@@ -1081,13 +1080,6 @@ def export_roster_outputs(roster: List[dict], overrides: dict):
             ])
     style_sheet(ws_a, [14, 24, 42, 22, 38, 15, 16, 36, 26])
 
-    # Sheet 5: 非Fellow防误报清单
-    ws_deny = wb.create_sheet("非Fellow防误报黑名单")
-    ws_deny.append(["姓名", "排除原因（经官网核实）"])
-    for k, v in overrides.get("non_fellow_denylist", {}).items():
-        ws_deny.append([k, v])
-    style_sheet(ws_deny, [24, 64])
-
     wb.save(ROSTER_XLSX)
     export_roster_html(roster, stats, overrides, ROSTER_HTML)
     print("\n=== Roster Build Complete ===")
@@ -1139,8 +1131,7 @@ def export_roster_html(roster: List[dict], stats: dict, overrides: dict, out_pat
             flags,
         ])
 
-    denylist = [[k, v] for k, v in (overrides.get("non_fellow_denylist") or {}).items()]
-    payload = json.dumps({"meta": stats, "rows": rows, "denylist": denylist}, ensure_ascii=False).replace("</", "<\\/")
+    payload = json.dumps({"meta": stats, "rows": rows}, ensure_ascii=False).replace("</", "<\\/")
 
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -1209,7 +1200,7 @@ def export_roster_html(roster: List[dict], stats: dict, overrides: dict, out_pat
       <li><b>Wikidata SPARQL（12 类院士/Fellow + 31 项国际顶级奖项）</b>：覆盖 IEEE/ACM Fellow、中科院 CAS、工程院 CAE、美 NAS/NAE、英 FRS/FREng、欧 MAE、加 FCAE、澳 ATSE/FAA 及图灵奖/诺贝尔/菲尔兹/女王工程奖/ACM计算奖/IEEE荣誉奖章/Allen Newell/Marr Prize 等（过滤 2010 年前已故学者）。</li>
       <li><b>中国两院官网直采</b>：中国科学院学部官网（<code>casad.cas.cn</code> 六大学部 + 外籍院士）与中国工程院官网（<code>cae.cn</code>）。</li>
       <li><b>学会历史全量底表</b>：IEEE Fellows 历史名录（1964–2024）、ACM Fellows 历史名录（1994–2023）。</li>
-      <li><b>人工官网核实覆盖层（<code>curated_overrides.json</code>）</b>：收录 2024–2027 最新增选、头衔勘误（如区分 FRS 与 FREng）及非 Fellow 防误报黑名单。</li>
+      <li><b>人工官网核实覆盖层（<code>curated_overrides.json</code>）</b>：收录 2024–2027 最新增选与头衔勘误（如区分 FRS 与 FREng）。</li>
       <li><b>实时新增核查命令</b>：运行 <code>python build_roster.py --refresh</code> 自动拉取最新公开增量，或 <code>python build_roster.py --query-ieee "Last, First"</code> 实时反查官方 IEEE Fellows Directory。</li>
     </ul>
   </details>
@@ -1236,7 +1227,6 @@ def export_roster_html(roster: List[dict], stats: dict, overrides: dict, out_pat
       <button class="chip" data-f="acm">ACM Fellow</button>
       <button class="chip" data-f="dual">IEEE + ACM 双 Fellow</button>
       <button class="chip" data-f="curated">人工官网核实(2024-2027)</button>
-      <button class="chip" data-f="deny">非 Fellow 防误报黑名单</button>
     </div>
   </div>
   <div class="meta-row">
@@ -1259,7 +1249,6 @@ def export_roster_html(roster: List[dict], stats: dict, overrides: dict, out_pat
 const D = JSON.parse(document.getElementById("roster-data").textContent);
 const M = D.meta || {{}};
 const ROWS = D.rows || [];
-const DENY = D.denylist || [];
 const PAGE_SIZE = 100;
 let curFilter = "all", curPage = 1, filtered = ROWS;
 
@@ -1270,7 +1259,6 @@ const kpiItems = [
   ["IEEE Fellow", (M.ieee_fellows || 0).toLocaleString()],
   ["ACM Fellow", (M.acm_fellows || 0).toLocaleString()],
   ["人工官网核实更新", (M.curated_verified || 0).toLocaleString()],
-  ["非Fellow防误报黑名单", DENY.length.toLocaleString()],
   ["底库更新时间", M.updated_at || "—"],
 ];
 document.getElementById("kpis").innerHTML = kpiItems.map(([l,v])=>`<div class="kpi"><div class="v">${{v}}</div><div class="l">${{l}}</div></div>`).join("");
@@ -1302,25 +1290,21 @@ function buildLinks(r){{
 function applyFilter(){{
   const q = document.getElementById("q").value.trim().toLowerCase();
   const src = document.getElementById("srcSel").value;
-  if(curFilter === "deny"){{
-    filtered = DENY.filter(([k,v]) => !q || (k+" "+v).toLowerCase().includes(q));
-  }} else {{
-    filtered = ROWS.filter(r => {{
-      const fl = r[12];
-      if(curFilter === "award" && !(fl & 1)) return false;
-      if(curFilter === "acad" && !(fl & 2)) return false;
-      if(curFilter === "ieee" && !(fl & 4)) return false;
-      if(curFilter === "acm" && !(fl & 8)) return false;
-      if(curFilter === "dual" && ((fl & 12) !== 12)) return false;
-      if(curFilter === "curated" && !(fl & 16)) return false;
-      if(src && !r[7].includes(src)) return false;
-      if(q){{
-        const hay = (r[0]+" "+r[1]+" "+r[2]+" "+r[3]+" "+r[4]+" "+r[5]+" "+r[6]+" "+r[7]).toLowerCase();
-        if(!hay.includes(q)) return false;
-      }}
-      return true;
-    }});
-  }}
+  filtered = ROWS.filter(r => {{
+    const fl = r[12];
+    if(curFilter === "award" && !(fl & 1)) return false;
+    if(curFilter === "acad" && !(fl & 2)) return false;
+    if(curFilter === "ieee" && !(fl & 4)) return false;
+    if(curFilter === "acm" && !(fl & 8)) return false;
+    if(curFilter === "dual" && ((fl & 12) !== 12)) return false;
+    if(curFilter === "curated" && !(fl & 16)) return false;
+    if(src && !r[7].includes(src)) return false;
+    if(q){{
+      const hay = (r[0]+" "+r[1]+" "+r[2]+" "+r[3]+" "+r[4]+" "+r[5]+" "+r[6]+" "+r[7]).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }}
+    return true;
+  }});
   curPage = 1;
   render();
 }}
@@ -1338,11 +1322,6 @@ function render(){{
 
   const thead = document.getElementById("thead");
   const tbody = document.getElementById("tbody");
-  if(curFilter === "deny"){{
-    thead.innerHTML = "<tr><th>#</th><th>排除学者姓名</th><th>经官网核实的排除原因（防误报）</th><th>人工复核直达</th></tr>";
-    tbody.innerHTML = slice.map(([k,v], i)=>`<tr><td>${{start+i+1}}</td><td class="nm">${{esc(k)}}</td><td>${{esc(v)}}</td><td class="links"><a class="lk ie" target="_blank" rel="noopener" href="https://services27.ieee.org/fellowsdirectory/keywordsearch.html?keyword=${{encodeURIComponent(toLastFirst(k))}}">IEEE目录</a><a class="lk gs" target="_blank" rel="noopener" href="https://scholar.google.com/citations?view_op=search_authors&mauthors=${{encodeURIComponent(k)}}">Google Scholar</a></td></tr>`).join("");
-    return;
-  }}
   thead.innerHTML = "<tr><th>#</th><th>学者姓名</th><th>国际顶级奖项 / 院士 / Fellow 头衔</th><th>现工作单位 &amp; 国家/地区</th><th>严格数据来源</th><th>一键人工核实链接</th></tr>";
   tbody.innerHTML = slice.map((r, i)=>{{
     const badges = [];
@@ -1380,13 +1359,10 @@ document.getElementById("chips").addEventListener("click", e => {{
 document.getElementById("prevBtn").onclick = () => {{ if(curPage>1){{ curPage--; render(); }} }};
 document.getElementById("nextBtn").onclick = () => {{ curPage++; render(); }};
 document.getElementById("btnCsv").onclick = () => {{
-  const hdr = curFilter === "deny"
-    ? ["姓名","排除原因"]
-    : ["英文名","中文名","现工作单位","国家地区","国际顶级奖项","院士头衔","Fellow头衔","数据来源","Wikidata_QID","OpenAlex_ID","ORCID","官网链接"];
+  const hdr = ["英文名","中文名","现工作单位","国家地区","国际顶级奖项","院士头衔","Fellow头衔","数据来源","Wikidata_QID","OpenAlex_ID","ORCID","官网链接"];
   const lines = [hdr.join(",")];
   filtered.forEach(r => {{
-    const arr = curFilter === "deny" ? r : r.slice(0, 12);
-    lines.push(arr.map(x => '"' + String(x||"").replace(/"/g,'""') + '"').join(","));
+    lines.push(r.slice(0, 12).map(x => '"' + String(x||"").replace(/"/g,'""') + '"').join(","));
   }});
   const blob = new Blob(["\\uFEFF" + lines.join("\\n")], {{type:"text/csv;charset=utf-8"}});
   const a = document.createElement("a");

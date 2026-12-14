@@ -25,7 +25,7 @@ flowchart LR
    - 任一作者与目标论文作者重叠即判定为「自引」并单列重叠依据；自动清洗 PDF 非法控制字符，稳定输出 21 列 Excel、CSV、JSON 与单文件离线 HTML 查阅页。
 3. **Step 3 — 23,618 人院士 / Fellow / 国际顶级奖项库与独立 HTML 核验页 (`build_roster.py`)**：
    - 严格标注每条学者的真实来源：Wikidata SPARQL（12 类当代院士/Fellow + 31 项国际顶级奖项）、中科院官网（`casad.cas.cn`）、中国工程院官网（`cae.cn`）、IEEE/ACM 官方历史名录与人工官网核实层；支持 `--refresh` 实时检查新增与 `--query-ieee` 实时反查官方 IEEE Fellows Directory。
-   - 新增独立交互式 HTML 展示页（`data/fellow_academician_roster_viewer.html`）：支持按奖项/院士/Fellow/来源/黑名单检索，每一行均提供 **Google Scholar、Wikipedia、Wikidata、OpenAlex、ORCID、IEEE 官方目录与官网主页** 一键直达链接，方便人工复核。
+   - 新增独立交互式 HTML 展示页（`data/fellow_academician_roster_viewer.html`）：支持按奖项/院士/Fellow/来源检索，每一行均提供 **Google Scholar、Wikipedia、Wikidata、OpenAlex、ORCID、IEEE 官方目录与官网主页** 一键直达链接，方便人工复核。
 4. **Step 4 — 五级递进实测引文原句 (`pdf_context_extractor.py` + 校园网协同)**：
    - 依次执行：① `arXiv HTML` -> ② `Semantic Scholar`（正向 `contexts` + `/paper/batch` 补链 + 反向 `references.contexts`）-> ③ 公开 OA PDF 与长篇博硕士学位论文（PyMuPDF 支持 450 页全扫，每篇解析完立即删除临时文件，磁盘零残留）-> ④ 校园网合法权限下使用浏览器批量提取 `IEEE Xplore` / `ScienceDirect` / `SpringerLink`（支持 `--local-pdf-dir` 本地 PDF 回灌）-> ⑤ 遇 Cloudflare Turnstile（如 OpenReview / ACM DL）或未订购内容按规停止并如实标注，等待人工核查。
 5. **Step 5 — 多模板引用评价 PPT (`ppt_templates.py`) + 全球学术引用地图 (`build_citation_map.py`)**：
@@ -44,9 +44,9 @@ flowchart LR
 | `run_pipeline.py` | 单篇论文全流程核查统一 CLI 入口 |
 | `build_citation_map.py` | 生成交互式全球学术引用地图（World Choropleth + 机构气泡）、多维统计看板与 300 DPI 静态图 |
 | `ppt_templates.py` | 4 套风格「研究成果引用评价」16:9 PPT 自动生成器（支持 `**标红高亮**` 与自定义母版） |
-| `data/curated_overrides.json` | 2024–2027 官网核实增补、头衔勘误、非 Fellow 防误报黑名单与高频重名表 |
+| `data/curated_overrides.json` | 2024–2027 官网核实增补、头衔勘误与高频重名消歧配置 |
 | `data/fellow_academician_roster_viewer.html` | **已预构建的 23,618 人高层次学者交互式核验网页**（下载双击即可检索并直达 GS/Wiki/Wikidata/OpenAlex/ORCID/IEEE 官方目录） |
-| `data/fellow_academician_roster.{xlsx,csv,json}` | **已预构建的 23,618 人高层次学者底库**（含 6 表 Excel、CSV 与 JSON，克隆后免重建即可直接运行 `run_pipeline.py`） |
+| `data/fellow_academician_roster.{xlsx,csv,json}` | **已预构建的 23,618 人高层次学者底库**（含 5 表 Excel、CSV 与 JSON，克隆后免重建即可直接运行 `run_pipeline.py`） |
 | `data/legacy_rosters/` | IEEE Fellow（1964–2024）、ACM Fellow（1994–2023）与工程院历史公开底表 |
 | `examples/` | 开箱即用的演示输入：`sample_citations.json` 与 `sample_ppt_config.json` |
 | `WORKFLOW.md` | 严格按 5 个阶段展开的完整工程操作手册与避坑指南 |

@@ -53,7 +53,7 @@ python run_pipeline.py --doi 10.xxxx/example.doi \
 | Wikidata SPARQL（31 项国际顶级奖项） | 图灵奖、诺贝尔 4 奖、菲尔兹奖、阿贝尔奖、伊丽莎白女王工程奖、京都奖、沃尔夫奖、ACM 计算奖、IEEE Medal of Honor / 冯·诺依曼 / 汉明奖、ACM-AAAI Allen Newell 奖、IJCAI 卓越奖、ICCV 马尔奖、IEEE PAMI 杰出研究奖等（1,076 位当代得主） | `https://query.wikidata.org/sparql` |
 | 中国两院官网直采 | 中科院六大学部全体院士与外籍院士；中国工程院全体院士 | `https://casad.cas.cn/`、`https://www.cae.cn/` |
 | 学会历史官方全量底表 | IEEE Fellow（1964–2024）、ACM Fellow（1994–2023）、工程院历史名单 | `data/legacy_rosters/` |
-| 人工官网核实覆盖层 | 2024–2027 最新增选、头衔勘误（如区分英国 FRS 与 FREng）、非 Fellow 防误报黑名单与 44 个高频重名表 | `data/curated_overrides.json` |
+| 人工官网核实覆盖层 | 2024–2027 最新增选、头衔勘误（如区分英国 FRS 与 FREng）与高频重名消歧配置 | `data/curated_overrides.json` |
 
 ### 3.2 检查最新增选与三层消歧规则
 
@@ -70,7 +70,7 @@ python build_roster.py --query-ieee "LastName, FirstName"
 ### 3.3 独立交互式学者库 HTML 核验页
 
 运行 `python build_roster.py`（或 `python build_roster.py --html-only`）会自动生成单文件离线网页 `data/fellow_academician_roster_viewer.html`：
-- 支持按**国际顶级奖项 / 中外院士 / IEEE Fellow / ACM Fellow / 双 Fellow / 人工核实 / 防误报黑名单**与**具体数据来源**实时组合筛选，100 条/页秒级分页，并支持导出当前筛选 CSV。
+- 支持按**国际顶级奖项 / 中外院士 / IEEE Fellow / ACM Fellow / 双 Fellow / 人工核实**与**具体数据来源**实时组合筛选，100 条/页秒级分页，并支持导出当前筛选 CSV。
 - 每条学者记录右侧直接附带一键核验按钮：**Google Scholar 作者搜索、Wikipedia、Wikidata (`QID`)、OpenAlex、ORCID、IEEE Fellows Directory 与中科院/工程院官网页**，点开即可人工核实头衔与现工作单位。
 
 ---
