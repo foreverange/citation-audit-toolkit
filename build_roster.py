@@ -1170,9 +1170,16 @@ def export_roster_html(roster: List[dict], stats: dict, overrides: dict, out_pat
   .chip.active {{ background:var(--navy); color:#fff; border-color:var(--navy); }}
   .btn {{ background:var(--blue); color:#fff; border:none; padding:8px 13px; border-radius:8px; font-size:12px; cursor:pointer; font-weight:600; }}
   .btn:hover {{ background:#1d4ed8; }}
-  .meta-row {{ display:flex; justify-content:space-between; align-items:center; margin:8px 2px; font-size:13px; color:var(--muted); flex-wrap:wrap; gap:8px; }}
-  .pager button {{ padding:5px 10px; border:1px solid #cbd5e1; background:#fff; border-radius:6px; cursor:pointer; margin:0 2px; font-size:12px; }}
+  .meta-row {{ display:flex; justify-content:space-between; align-items:center; margin:10px 2px; font-size:13px; color:var(--muted); flex-wrap:wrap; gap:8px; }}
+  .pager {{ display:flex; align-items:center; flex-wrap:wrap; gap:4px; }}
+  .pager button {{ min-width:32px; padding:5px 9px; border:1px solid #cbd5e1; background:#fff; color:#334155; border-radius:6px; cursor:pointer; font-size:12px; }}
+  .pager button:hover:not(:disabled):not(.cur) {{ background:#eff6ff; border-color:#93c5fd; color:var(--navy); }}
+  .pager button.cur {{ background:var(--navy); color:#fff; border-color:var(--navy); font-weight:700; cursor:default; }}
   .pager button:disabled {{ opacity:.45; cursor:not-allowed; }}
+  .pager .ell {{ padding:0 4px; color:#94a3b8; user-select:none; }}
+  .pager .jump {{ display:inline-flex; align-items:center; gap:4px; margin-left:6px; font-size:12px; color:var(--muted); }}
+  .pager .jump input {{ width:54px; padding:4px 6px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; text-align:center; }}
+  .bottom-bar {{ justify-content:center; margin-top:16px; }}
   .tbl-box {{ background:var(--card); border:1px solid var(--line); border-radius:10px; overflow-x:auto; }}
   table {{ width:100%; border-collapse:collapse; font-size:12.5px; }}
   th {{ background:#eef3fa; color:#1e3a5f; text-align:left; padding:10px; border-bottom:1px solid var(--line); position:sticky; top:0; white-space:nowrap; }}
@@ -1239,17 +1246,16 @@ def export_roster_html(roster: List[dict], stats: dict, overrides: dict, out_pat
   </div>
   <div class="meta-row">
     <div id="statLine">加载中...</div>
-    <div class="pager">
-      <button id="prevBtn">上一页</button>
-      <span id="pageInfo"></span>
-      <button id="nextBtn">下一页</button>
-    </div>
+    <div class="pager" id="pagerTop"></div>
   </div>
   <div class="tbl-box">
     <table>
       <thead id="thead"></thead>
       <tbody id="tbody"></tbody>
     </table>
+  </div>
+  <div class="meta-row bottom-bar">
+    <div class="pager" id="pagerBottom"></div>
   </div>
 </div>
 <script id="roster-data" type="application/json">{payload}</script>
@@ -1317,16 +1323,61 @@ function applyFilter(){{
   render();
 }}
 
+function buildPagerPages(cur, maxP){{
+  if(maxP <= 9) return Array.from({{length:maxP}}, (_,i)=>i+1);
+  const s = new Set([1, 2, 3, maxP - 1, maxP, cur - 1, cur, cur + 1]);
+  const arr = [...s].filter(p => p >= 1 && p <= maxP).sort((a,b)=>a-b);
+  const out = [];
+  for(let i = 0; i < arr.length; i++){{
+    if(i > 0 && arr[i] - arr[i-1] > 1) out.push("...");
+    out.push(arr[i]);
+  }}
+  return out;
+}}
+
+function renderPager(elId, cur, maxP, scrollTopOnClick){{
+  const el = document.getElementById(elId);
+  const pages = buildPagerPages(cur, maxP);
+  const btns = [];
+  btns.push(`<button data-p="${{cur-1}}" ${{cur<=1?"disabled":""}}>上一页</button>`);
+  pages.forEach(p => {{
+    if(p === "...") btns.push(`<span class="ell">…</span>`);
+    else btns.push(`<button data-p="${{p}}" class="${{p===cur?"cur":""}}">${{p}}</button>`);
+  }});
+  btns.push(`<button data-p="${{cur+1}}" ${{cur>=maxP?"disabled":""}}>下一页</button>`);
+  btns.push(`<span class="jump">跳至 <input type="number" min="1" max="${{maxP}}" value="${{cur}}" class="jumpIn" /> / ${{maxP}} 页 <button class="jumpGo">跳转</button></span>`);
+  el.innerHTML = btns.join("");
+  el.onclick = e => {{
+    const go = e.target.closest(".jumpGo");
+    if(go){{
+      const v = parseInt(el.querySelector(".jumpIn").value, 10);
+      if(!isNaN(v)){{ curPage = Math.max(1, Math.min(maxP, v)); render(); if(scrollTopOnClick) document.querySelector(".tbl-box").scrollIntoView({{behavior:"smooth"}}); }}
+      return;
+    }}
+    const b = e.target.closest("button[data-p]");
+    if(!b || b.disabled || b.classList.contains("cur")) return;
+    curPage = Math.max(1, Math.min(maxP, parseInt(b.dataset.p, 10)));
+    render();
+    if(scrollTopOnClick) document.querySelector(".tbl-box").scrollIntoView({{behavior:"smooth"}});
+  }};
+  const inp = el.querySelector(".jumpIn");
+  if(inp) inp.onkeydown = e => {{
+    if(e.key === "Enter"){{
+      const v = parseInt(inp.value, 10);
+      if(!isNaN(v)){{ curPage = Math.max(1, Math.min(maxP, v)); render(); if(scrollTopOnClick) document.querySelector(".tbl-box").scrollIntoView({{behavior:"smooth"}}); }}
+    }}
+  }};
+}}
+
 function render(){{
   const total = filtered.length;
   const maxPage = Math.max(1, Math.ceil(total / PAGE_SIZE));
   if(curPage > maxPage) curPage = maxPage;
   const start = (curPage - 1) * PAGE_SIZE;
   const slice = filtered.slice(start, start + PAGE_SIZE);
-  document.getElementById("statLine").textContent = `当前筛选命中 ${{total.toLocaleString()}} 条（每页 ${{PAGE_SIZE}} 条）`;
-  document.getElementById("pageInfo").textContent = `第 ${{curPage}} / ${{maxPage}} 页`;
-  document.getElementById("prevBtn").disabled = curPage <= 1;
-  document.getElementById("nextBtn").disabled = curPage >= maxPage;
+  document.getElementById("statLine").textContent = `当前筛选命中 ${{total.toLocaleString()}} 条（第 ${{curPage}} / ${{maxPage}} 页，每页 ${{PAGE_SIZE}} 条）`;
+  renderPager("pagerTop", curPage, maxPage, false);
+  renderPager("pagerBottom", curPage, maxPage, true);
 
   const thead = document.getElementById("thead");
   const tbody = document.getElementById("tbody");
@@ -1364,8 +1415,6 @@ document.getElementById("chips").addEventListener("click", e => {{
   curFilter = b.dataset.f;
   applyFilter();
 }});
-document.getElementById("prevBtn").onclick = () => {{ if(curPage>1){{ curPage--; render(); }} }};
-document.getElementById("nextBtn").onclick = () => {{ curPage++; render(); }};
 document.getElementById("btnCsv").onclick = () => {{
   const hdr = ["英文名","中文名","现工作单位","国家地区","国际顶级奖项","院士头衔","Fellow头衔","数据来源","Wikidata_QID","OpenAlex_ID","ORCID","官网链接"];
   const lines = [hdr.join(",")];
