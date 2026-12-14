@@ -138,23 +138,3 @@ python ppt_templates.py --config examples/sample_ppt_config.json \
 ```
 
 > **PPT 交付前双校验清单**：① 所有图片采用 `add_picture_fit` 等比缩放确保 0.00% 畸变；② 逐条交叉核对学者头衔（勿混淆 FRS/FREng 等）、论文发表年份/期刊名、原文引句逐字一致与红线标注位置，再导出整页 PNG 目检确认无遮挡溢出。
-
----
-
-## 阶段 6：脱敏核查与上传 GitHub 命令
-
-推送前务必确认：① 无硬编码 API Key 与 `.env`；② 无个人真实论文数据、本地绝对路径与机构专属母版（默认 `.gitignore` 已全部拦截）。
-
-```powershell
-cd path/to/citation_toolkit
-
-# 1. 初始化并核对待提交文件清单（确保无 .env、outputs/、私有脚本与大体积生成底库）
-git init -b main
-git status
-
-# 2. 首次提交并推送至 GitHub 新建空仓库
-git add .
-git commit -m "feat: academic citation audit toolkit, interactive scholar roster, citation map and PPT templates"
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
-```

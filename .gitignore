@@ -21,7 +21,7 @@ examples/*.png
 # Raw upstream scraper caches (rebuild via `python build_roster.py --refresh`)
 data/cache_roster/
 
-# Project-specific private batch & PPT scripts (keep ignored in public repos)
+# Local custom batch & PPT scripts
 run_four_papers_gs.py
 build_four_papers_deliverables.py
 build_citation_eval_ppt.py

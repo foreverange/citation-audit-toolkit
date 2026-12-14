@@ -31,7 +31,7 @@ flowchart LR
    - 内置 **4 套 16:9 PPT 模板**：`academic_2card`（经典评审单页双人卡）、`academic_4grid`（单页 2×2 四人高密度矩阵）、`executive_dashboard`（深蓝数据大屏 + 地图 + 精选背书条）、`multi_slide_deck`（自动分页多页汇报套版），支持 `--base-pptx` 继承任意机构母版与 0% 畸变图片缩放。
    - 内置 **学术引用地图与多维影响力看板**：结合全球国家热力图 + 高校/实验室地理气泡定位 + 仅看院士/Fellow 切换 + 年度趋势/Top 机构/Top 期刊/情感分布 + 高层次学者证据卡片墙 + `--png` 导出高清四联静态图（可直接插入 PPT）。
 
-## 仓库目录结构（公开版，零私有信息）
+## 仓库目录结构
 
 | 文件 / 目录 | 说明 |
 |---|---|
@@ -47,7 +47,7 @@ flowchart LR
 | `data/fellow_academician_roster_viewer.html` | **已预构建的 23,618 人高层次学者交互式核验网页**（下载双击即可检索并直达 GS/Wiki/Wikidata/OpenAlex/ORCID/IEEE 官方目录） |
 | `data/fellow_academician_roster.{xlsx,csv,json}` | **已预构建的 23,618 人高层次学者底库**（含 6 表 Excel、CSV 与 JSON，克隆后免重建即可直接运行 `run_pipeline.py`） |
 | `data/legacy_rosters/` | IEEE Fellow（1964–2024）、ACM Fellow（1994–2023）与工程院历史公开底表 |
-| `examples/` | 完全脱敏的公开演示输入：`sample_citations.json` 与 `sample_ppt_config.json` |
+| `examples/` | 开箱即用的演示输入：`sample_citations.json` 与 `sample_ppt_config.json` |
 | `WORKFLOW.md` | 严格按 5 个阶段展开的完整工程操作手册与避坑指南 |
 
 ## 快速开始
