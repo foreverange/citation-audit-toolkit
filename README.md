@@ -44,6 +44,8 @@ flowchart LR
 | `build_citation_map.py` | 生成交互式全球学术引用地图（World Choropleth + 机构气泡）、多维统计看板与 300 DPI 静态图 |
 | `ppt_templates.py` | 4 套风格「研究成果引用评价」16:9 PPT 自动生成器（支持 `**标红高亮**` 与自定义母版） |
 | `data/curated_overrides.json` | 2024–2027 官网核实增补、头衔勘误、非 Fellow 防误报黑名单与高频重名表 |
+| `data/fellow_academician_roster_viewer.html` | **已预构建的 23,618 人高层次学者交互式核验网页**（下载双击即可检索并直达 GS/Wiki/Wikidata/OpenAlex/ORCID/IEEE 官方目录） |
+| `data/fellow_academician_roster.{xlsx,csv,json}` | **已预构建的 23,618 人高层次学者底库**（含 6 表 Excel、CSV 与 JSON，克隆后免重建即可直接运行 `run_pipeline.py`） |
 | `data/legacy_rosters/` | IEEE Fellow（1964–2024）、ACM Fellow（1994–2023）与工程院历史公开底表 |
 | `examples/` | 完全脱敏的公开演示输入：`sample_citations.json` 与 `sample_ppt_config.json` |
 | `WORKFLOW.md` | 严格按 5 个阶段展开的完整工程操作手册与避坑指南 |
@@ -58,13 +60,12 @@ cp .env.example .env
 # 如需使用 SearchApi.io 或 SerpApi，在 .env（或 ~/.env）中填入 SEARCHAPI_KEY / SERPAPI_KEY
 ```
 
-### 2. 构建学者底库并生成独立 HTML 核验页
+### 2. 使用已共享的学者底库（或拉取最新增量）
+
+仓库 `data/` 目录已直接内置预构建好的 **23,618 人当代高层次学者底库**（含 1,076 名国际顶级奖项得主、13,660 名中外院士、8,523 名 IEEE Fellow、2,021 名 ACM Fellow），克隆后无需等待即可直接使用或双击打开 `data/fellow_academician_roster_viewer.html` 人工检索核验。如需检查最新增选：
 
 ```bash
-# 首次构建底库，同时生成 data/fellow_academician_roster_viewer.html
-python build_roster.py
-
-# 拉取最新 Wikidata / 中科院 / 工程院官网增量，检查有无新增
+# 重新拉取最新 Wikidata / 中科院 / 工程院官网增量，检查有无新增
 python build_roster.py --refresh
 
 # 仅重建 HTML 核验页（约 10 秒）
