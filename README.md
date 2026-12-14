@@ -46,7 +46,7 @@ flowchart LR
 | `ppt_templates.py` | 4 套风格「研究成果引用评价」16:9 PPT 自动生成器（支持 `**标红高亮**` 与自定义母版） |
 | `data/curated_overrides.json` | 2024–2027 官网核实增补、头衔勘误与高频重名消歧配置 |
 | `data/fellow_academician_roster_viewer.html` | **已预构建的 23,618 人高层次学者交互式核验网页**（下载双击即可检索并直达 GS/Wiki/Wikidata/OpenAlex/ORCID/IEEE 官方目录） |
-| `data/fellow_academician_roster.{xlsx,csv,json}` | **已预构建的 23,618 人高层次学者底库**（含 5 表 Excel、CSV 与 JSON，克隆后免重建即可直接运行 `run_pipeline.py`） |
+| `data/fellow_academician_roster.{xlsx,csv,json}` | **已预构建的 23,618 人高层次学者底库**（含 6 表 Excel、CSV 与 JSON，克隆后免重建即可直接运行 `run_pipeline.py`） |
 | `data/legacy_rosters/` | IEEE Fellow（1964–2024）、ACM Fellow（1994–2023）与工程院历史公开底表 |
 | `examples/` | 开箱即用的演示输入：`sample_citations.json` 与 `sample_ppt_config.json` |
 | `WORKFLOW.md` | 严格按 5 个阶段展开的完整工程操作手册与避坑指南 |

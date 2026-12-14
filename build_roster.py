@@ -1005,6 +1005,7 @@ def export_roster_outputs(roster: List[dict], overrides: dict):
         ("  - 中国工程院院士(含外籍)", stats["cae_academicians"], "cae.cn 全体院士 + Wikidata + 2025外籍增选合并"),
         ("已附带现工作单位", stats["with_affiliation"], "优先人工核实单位，其次 Wikidata P108 现雇主；运行时再按 OpenAlex 最新论文单位二次校验"),
         ("已关联 OpenAlex Author ID", stats["with_openalex_id"], "用于引用匹配时精准消歧同名作者"),
+        ("非 Fellow 防误报黑名单", len(overrides.get("non_fellow_denylist", {})), "经官网证伪的非 IEEE/ACM Fellow 学者（防止历史误报复发）"),
     ]
     for row in summary_rows:
         ws_sum.append(list(row))
@@ -1079,6 +1080,13 @@ def export_roster_outputs(roster: List[dict], overrides: dict):
                 r["openalex_id"], link, " | ".join(r["sources"]),
             ])
     style_sheet(ws_a, [14, 24, 42, 22, 38, 15, 16, 36, 26])
+
+    # Sheet 6: 非Fellow防误报清单（保留在 Excel 中供核查，不在公开 HTML 展示）
+    ws_deny = wb.create_sheet("非Fellow防误报黑名单")
+    ws_deny.append(["姓名", "排除原因（经官网核实）"])
+    for k, v in overrides.get("non_fellow_denylist", {}).items():
+        ws_deny.append([k, v])
+    style_sheet(ws_deny, [24, 64])
 
     wb.save(ROSTER_XLSX)
     export_roster_html(roster, stats, overrides, ROSTER_HTML)
