@@ -1217,13 +1217,16 @@ def export_roster_html(roster: List[dict], stats: dict, overrides: dict, out_pat
     <input id="q" type="text" placeholder="搜索英文名 / 中文名 / 现工作单位 / 奖项 / 院士头衔 / 数据来源..." />
     <select id="srcSel">
       <option value="">全部来源</option>
-      <option value="Wikidata">Wikidata</option>
-      <option value="中科院官网">中科院官网(casad.cas.cn)</option>
-      <option value="工程院官网">工程院官网(cae.cn)</option>
-      <option value="IEEE官方名录">IEEE历史官方名录</option>
-      <option value="ACM官方名录">ACM历史官方名录</option>
-      <option value="人工官网核实">人工官网核实</option>
+      <option value="Wikidata">Wikidata（全部）</option>
+      <option value="Wikidata(顶级奖项)">Wikidata（31项国际顶级奖项）</option>
+      <option value="casad.cas.cn">中科院官网 (casad.cas.cn)</option>
+      <option value="cae.cn">工程院官网 (cae.cn)</option>
+      <option value="CAE英文名录">工程院英文名录 (CAE)</option>
+      <option value="IEEE官方名录">IEEE 历史官方名录 (1964–2024)</option>
+      <option value="ACM官方名录">ACM 历史官方名录 (1994–2023)</option>
+      <option value="人工官网核实">人工官网核实 (2024–2027)</option>
     </select>
+    <button class="btn" id="btnReset" style="background:#64748b">重置筛选</button>
     <button class="btn" id="btnCsv">导出当前筛选 CSV</button>
     <div class="chips" id="chips">
       <button class="chip active" data-f="all">全部学者</button>
@@ -1360,6 +1363,13 @@ function render(){{
 
 document.getElementById("q").addEventListener("input", () => applyFilter());
 document.getElementById("srcSel").addEventListener("change", () => applyFilter());
+document.getElementById("btnReset").onclick = () => {{
+  document.getElementById("q").value = "";
+  document.getElementById("srcSel").value = "";
+  curFilter = "all";
+  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active", x.dataset.f === "all"));
+  applyFilter();
+}};
 document.getElementById("chips").addEventListener("click", e => {{
   const b = e.target.closest(".chip"); if(!b) return;
   document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
