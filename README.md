@@ -2,7 +2,8 @@
 
 一套面向单篇/多篇学术论文的**全链路施引核查、高层次学者识别、正文引文实测、学术引用地图（Citation Map）与多模板引用评价 PPT 生成工具**。严格以实测原文与权威公开数据源为依据，不编造引文、不绕过验证码与付费墙。
 
-完整 5 步实战操作手册与选型踩坑总结见 [WORKFLOW.md](WORKFLOW.md)。
+- **在线检索 23,618 人高层次学者库（免下载，GitHub Pages 实时渲染）**：[打开交互式学者核验视图](https://foreverange.github.io/citation-audit-toolkit/)（涵盖中外院士、IEEE/ACM Fellow 与 31 项国际顶级奖项，支持一键跳转 Google Scholar / Wikipedia / Wikidata / OpenAlex / ORCID / IEEE 官方目录）
+- **完整 5 步实战操作手册与避坑总结**：[WORKFLOW.md](WORKFLOW.md)
 
 ## 五步完整流水线
 
